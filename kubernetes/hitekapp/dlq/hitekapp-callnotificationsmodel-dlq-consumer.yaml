@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-callnotificationsmodel-dlq-consumer
+  labels:
+    app: hitekapp-callnotificationsmodel-dlq-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-callnotificationsmodel-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-callnotificationsmodel-dlq-consumer
+    spec:
+      containers:
+      - name: hitekapp-callnotificationsmodel-dlq-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

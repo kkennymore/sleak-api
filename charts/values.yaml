@@ -1,0 +1,21 @@
+image:
+  repository: myregistry/myapp
+  tag: latest
+  pullPolicy: Always
+
+api:
+  replicas: 3
+
+consumer:
+  transaction:
+    replicas: 5
+  product:
+    replicas: 3
+  wallet:
+    replicas: 3
+
+dlqConsumer:
+  replicas: 1
+
+rabbitmq:
+  url: amqp://rabbitmq.default.svc.cluster.local

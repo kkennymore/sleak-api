@@ -1,0 +1,20 @@
+{{- range $model, $config := .Values.consumer }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: myapp-consumer-{{ $model }}-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: myapp-consumer-{{ $model }}
+  minReplicas: {{ $config.replicas }}
+  maxReplicas: 100
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 75
+{{- end }}

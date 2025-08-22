@@ -1,0 +1,1564 @@
+{
+    "countries": [
+        {
+            "countryName": "Algeria",
+            "shortName": "DZ",
+            "currencyCode": "DZD",
+            "currencySymbol": "دج",
+            "flag": "https://flagcdn.com/w320/dz.png",
+            "countryCode": "+213"
+        },
+        {
+            "countryName": "Angola",
+            "shortName": "AO",
+            "currencyCode": "AOA",
+            "currencySymbol": "Kz",
+            "flag": "https://flagcdn.com/w320/ao.png",
+            "countryCode": "+244"
+        },
+        {
+            "countryName": "Benin",
+            "shortName": "BJ",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/bj.png",
+            "countryCode": "+229"
+        },
+        {
+            "countryName": "Botswana",
+            "shortName": "BW",
+            "currencyCode": "BWP",
+            "currencySymbol": "P",
+            "flag": "https://flagcdn.com/w320/bw.png",
+            "countryCode": "+267"
+        },
+        {
+            "countryName": "Burkina Faso",
+            "shortName": "BF",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/bf.png",
+            "countryCode": "+226"
+        },
+        {
+            "countryName": "Burundi",
+            "shortName": "BI",
+            "currencyCode": "BIF",
+            "currencySymbol": "FBu",
+            "flag": "https://flagcdn.com/w320/bi.png",
+            "countryCode": "+257"
+        },
+        {
+            "countryName": "Cameroon",
+            "shortName": "CM",
+            "currencyCode": "XAF",
+            "currencySymbol": "FCFA",
+            "flag": "https://flagcdn.com/w320/cm.png",
+            "countryCode": "+237"
+        },
+        {
+            "countryName": "Cape Verde",
+            "shortName": "CV",
+            "currencyCode": "CVE",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/cv.png",
+            "countryCode": "+238"
+        },
+        {
+            "countryName": "Chad",
+            "shortName": "TD",
+            "currencyCode": "XAF",
+            "currencySymbol": "FCFA",
+            "flag": "https://flagcdn.com/w320/td.png",
+            "countryCode": "+235"
+        },
+        {
+            "countryName": "Comoros",
+            "shortName": "KM",
+            "currencyCode": "KMF",
+            "currencySymbol": "CF",
+            "flag": "https://flagcdn.com/w320/km.png",
+            "countryCode": "+269"
+        },
+        {
+            "countryName": "Congo (DRC)",
+            "shortName": "CD",
+            "currencyCode": "CDF",
+            "currencySymbol": "FC",
+            "flag": "https://flagcdn.com/w320/cd.png",
+            "countryCode": "+243"
+        },
+        {
+            "countryName": "Congo (Republic)",
+            "shortName": "CG",
+            "currencyCode": "XAF",
+            "currencySymbol": "FCFA",
+            "flag": "https://flagcdn.com/w320/cg.png",
+            "countryCode": "+242"
+        },
+        {
+            "countryName": "Djibouti",
+            "shortName": "DJ",
+            "currencyCode": "DJF",
+            "currencySymbol": "Fdj",
+            "flag": "https://flagcdn.com/w320/dj.png",
+            "countryCode": "+253"
+        },
+        {
+            "countryName": "Egypt",
+            "shortName": "EG",
+            "currencyCode": "EGP",
+            "currencySymbol": "£",
+            "flag": "https://flagcdn.com/w320/eg.png",
+            "countryCode": "+20"
+        },
+        {
+            "countryName": "Equatorial Guinea",
+            "shortName": "GQ",
+            "currencyCode": "XAF",
+            "currencySymbol": "FCFA",
+            "flag": "https://flagcdn.com/w320/gq.png",
+            "countryCode": "+240"
+        },
+        {
+            "countryName": "Eswatini",
+            "shortName": "SZ",
+            "currencyCode": "SZL",
+            "currencySymbol": "E",
+            "flag": "https://flagcdn.com/w320/sz.png",
+            "countryCode": "+268"
+        },
+        {
+            "countryName": "Ethiopia",
+            "shortName": "ET",
+            "currencyCode": "ETB",
+            "currencySymbol": "Br",
+            "flag": "https://flagcdn.com/w320/et.png",
+            "countryCode": "+251"
+        },
+        {
+            "countryName": "Gabon",
+            "shortName": "GA",
+            "currencyCode": "XAF",
+            "currencySymbol": "FCFA",
+            "flag": "https://flagcdn.com/w320/ga.png",
+            "countryCode": "+241"
+        },
+        {
+            "countryName": "Gambia",
+            "shortName": "GM",
+            "currencyCode": "GMD",
+            "currencySymbol": "D",
+            "flag": "https://flagcdn.com/w320/gm.png",
+            "countryCode": "+220"
+        },
+        {
+            "countryName": "Ghana",
+            "shortName": "GH",
+            "currencyCode": "GHS",
+            "currencySymbol": "₵",
+            "flag": "https://flagcdn.com/w320/gh.png",
+            "countryCode": "+233"
+        },
+        {
+            "countryName": "Guinea",
+            "shortName": "GN",
+            "currencyCode": "GNF",
+            "currencySymbol": "FG",
+            "flag": "https://flagcdn.com/w320/gn.png",
+            "countryCode": "+224"
+        },
+        {
+            "countryName": "Kenya",
+            "shortName": "KE",
+            "currencyCode": "KES",
+            "currencySymbol": "KSh",
+            "flag": "https://flagcdn.com/w320/ke.png",
+            "countryCode": "+254"
+        },
+        {
+            "countryName": "Nigeria",
+            "shortName": "NG",
+            "currencyCode": "NGN",
+            "currencySymbol": "₦",
+            "flag": "https://flagcdn.com/w320/ng.png",
+            "countryCode": "+234"
+        },
+        {
+            "countryName": "Guinea-Bissau",
+            "shortName": "GW",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/gw.png",
+            "countryCode": "+245"
+        },
+        {
+            "countryName": "Ivory Coast (Côte d'Ivoire)",
+            "shortName": "CI",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/ci.png",
+            "countryCode": "+225"
+        },
+        {
+            "countryName": "Lesotho",
+            "shortName": "LS",
+            "currencyCode": "LSL",
+            "currencySymbol": "L",
+            "flag": "https://flagcdn.com/w320/ls.png",
+            "countryCode": "+266"
+        },
+        {
+            "countryName": "Liberia",
+            "shortName": "LR",
+            "currencyCode": "LRD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/lr.png",
+            "countryCode": "+231"
+        },
+        {
+            "countryName": "Libya",
+            "shortName": "LY",
+            "currencyCode": "LYD",
+            "currencySymbol": "LD",
+            "flag": "https://flagcdn.com/w320/ly.png",
+            "countryCode": "+218"
+        },
+        {
+            "countryName": "Madagascar",
+            "shortName": "MG",
+            "currencyCode": "MGA",
+            "currencySymbol": "Ar",
+            "flag": "https://flagcdn.com/w320/mg.png",
+            "countryCode": "+261"
+        },
+        {
+            "countryName": "Malawi",
+            "shortName": "MW",
+            "currencyCode": "MWK",
+            "currencySymbol": "MK",
+            "flag": "https://flagcdn.com/w320/mw.png",
+            "countryCode": "+265"
+        },
+        {
+            "countryName": "Mali",
+            "shortName": "ML",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/ml.png",
+            "countryCode": "+223"
+        },
+        {
+            "countryName": "Mauritania",
+            "shortName": "MR",
+            "currencyCode": "MRU",
+            "currencySymbol": "UM",
+            "flag": "https://flagcdn.com/w320/mr.png",
+            "countryCode": "+222"
+        },
+        {
+            "countryName": "Mauritius",
+            "shortName": "MU",
+            "currencyCode": "MUR",
+            "currencySymbol": "₨",
+            "flag": "https://flagcdn.com/w320/mu.png",
+            "countryCode": "+230"
+        },
+        {
+            "countryName": "Morocco",
+            "shortName": "MA",
+            "currencyCode": "MAD",
+            "currencySymbol": "DH",
+            "flag": "https://flagcdn.com/w320/ma.png",
+            "countryCode": "+212"
+        },
+        {
+            "countryName": "Mozambique",
+            "shortName": "MZ",
+            "currencyCode": "MZN",
+            "currencySymbol": "MT",
+            "flag": "https://flagcdn.com/w320/mz.png",
+            "countryCode": "+258"
+        },
+        {
+            "countryName": "Namibia",
+            "shortName": "NA",
+            "currencyCode": "NAD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/na.png",
+            "countryCode": "+264"
+        },
+        {
+            "countryName": "Niger",
+            "shortName": "NE",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/ne.png",
+            "countryCode": "+227"
+        },
+        {
+            "countryName": "Rwanda",
+            "shortName": "RW",
+            "currencyCode": "RWF",
+            "currencySymbol": "FRw",
+            "flag": "https://flagcdn.com/w320/rw.png",
+            "countryCode": "+250"
+        },
+        {
+            "countryName": "Senegal",
+            "shortName": "SN",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/sn.png",
+            "countryCode": "+221"
+        },
+        {
+            "countryName": "Seychelles",
+            "shortName": "SC",
+            "currencyCode": "SCR",
+            "currencySymbol": "₨",
+            "flag": "https://flagcdn.com/w320/sc.png",
+            "countryCode": "+248"
+        },
+        {
+            "countryName": "Sierra Leone",
+            "shortName": "SL",
+            "currencyCode": "SLL",
+            "currencySymbol": "Le",
+            "flag": "https://flagcdn.com/w320/sl.png",
+            "countryCode": "+232"
+        },
+        {
+            "countryName": "Somalia",
+            "shortName": "SO",
+            "currencyCode": "SOS",
+            "currencySymbol": "Sh",
+            "flag": "https://flagcdn.com/w320/so.png",
+            "countryCode": "+252"
+        },
+        {
+            "countryName": "South Africa",
+            "shortName": "ZA",
+            "currencyCode": "ZAR",
+            "currencySymbol": "R",
+            "flag": "https://flagcdn.com/w320/za.png",
+            "countryCode": "+27"
+        },
+        {
+            "countryName": "Sudan",
+            "shortName": "SD",
+            "currencyCode": "SDG",
+            "currencySymbol": "ج.س",
+            "flag": "https://flagcdn.com/w320/sd.png",
+            "countryCode": "+249"
+        },
+        {
+            "countryName": "South Sudan",
+            "shortName": "SS",
+            "currencyCode": "SSP",
+            "currencySymbol": "£",
+            "flag": "https://flagcdn.com/w320/ss.png",
+            "countryCode": "+211"
+        },
+        {
+            "countryName": "Tanzania",
+            "shortName": "TZ",
+            "currencyCode": "TZS",
+            "currencySymbol": "TSh",
+            "flag": "https://flagcdn.com/w320/tz.png",
+            "countryCode": "+255"
+        },
+        {
+            "countryName": "Togo",
+            "shortName": "TG",
+            "currencyCode": "XOF",
+            "currencySymbol": "CFA",
+            "flag": "https://flagcdn.com/w320/tg.png",
+            "countryCode": "+228"
+        },
+        {
+            "countryName": "Tunisia",
+            "shortName": "TN",
+            "currencyCode": "TND",
+            "currencySymbol": "DT",
+            "flag": "https://flagcdn.com/w320/tn.png",
+            "countryCode": "+216"
+        },
+        {
+            "countryName": "Uganda",
+            "shortName": "UG",
+            "currencyCode": "UGX",
+            "currencySymbol": "USh",
+            "flag": "https://flagcdn.com/w320/ug.png",
+            "countryCode": "+256"
+        },
+        {
+            "countryName": "Zambia",
+            "shortName": "ZM",
+            "currencyCode": "ZMW",
+            "currencySymbol": "K",
+            "flag": "https://flagcdn.com/w320/zm.png",
+            "countryCode": "+260"
+        },
+        {
+            "countryName": "Zimbabwe",
+            "shortName": "ZW",
+            "currencyCode": "ZWL",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/zw.png",
+            "countryCode": "+263"
+        },
+        {
+            "countryName": "Albania",
+            "shortName": "AL",
+            "currencyCode": "ALL",
+            "currencySymbol": "L",
+            "countryCode": "+355",
+            "flag": "https://flagcdn.com/w320/al.png"
+        },
+        {
+            "countryName": "Andorra",
+            "shortName": "AD",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/ad.png",
+            "countryCode": "+376"
+        },
+        {
+            "countryName": "Armenia",
+            "shortName": "AM",
+            "currencyCode": "AMD",
+            "currencySymbol": "֏",
+            "flag": "https://flagcdn.com/w320/am.png",
+            "countryCode": "+374"
+        },
+        {
+            "countryName": "Austria",
+            "shortName": "AT",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/at.png",
+            "countryCode": "+43"
+        },
+        {
+            "countryName": "Azerbaijan",
+            "shortName": "AZ",
+            "currencyCode": "AZN",
+            "currencySymbol": "₼",
+            "flag": "https://flagcdn.com/w320/az.png",
+            "countryCode": "+994"
+        },
+        {
+            "countryName": "Belarus",
+            "shortName": "BY",
+            "currencyCode": "BYN",
+            "currencySymbol": "Br",
+            "flag": "https://flagcdn.com/w320/by.png",
+            "countryCode": "+375"
+        },
+        {
+            "countryName": "Belgium",
+            "shortName": "BE",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/be.png",
+            "countryCode": "+32"
+        },
+        {
+            "countryName": "Bosnia and Herzegovina",
+            "shortName": "BA",
+            "currencyCode": "BAM",
+            "currencySymbol": "KM",
+            "flag": "https://flagcdn.com/w320/ba.png",
+            "countryCode": "+387"
+        },
+        {
+            "countryName": "Bulgaria",
+            "shortName": "BG",
+            "currencyCode": "BGN",
+            "currencySymbol": "лв",
+            "flag": "https://flagcdn.com/w320/bg.png",
+            "countryCode": "+359"
+        },
+        {
+            "countryName": "Croatia",
+            "shortName": "HR",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/hr.png",
+            "countryCode": "+385"
+        },
+        {
+            "countryName": "Cyprus",
+            "shortName": "CY",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/cy.png",
+            "countryCode": "+357"
+        },
+        {
+            "countryName": "Czech Republic",
+            "shortName": "CZ",
+            "currencyCode": "CZK",
+            "currencySymbol": "Kč",
+            "flag": "https://flagcdn.com/w320/cz.png",
+            "countryCode": "+420"
+        },
+        {
+            "countryName": "Denmark",
+            "shortName": "DK",
+            "currencyCode": "DKK",
+            "currencySymbol": "kr",
+            "flag": "https://flagcdn.com/w320/dk.png",
+            "countryCode": "+45"
+        },
+        {
+            "countryName": "Estonia",
+            "shortName": "EE",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/ee.png",
+            "countryCode": "+372"
+        },
+        {
+            "countryName": "Finland",
+            "shortName": "FI",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/fi.png",
+            "countryCode": "+358"
+        },
+        {
+            "countryName": "France",
+            "shortName": "FR",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/fr.png",
+            "countryCode": "+33"
+        },
+        {
+            "countryName": "Georgia",
+            "shortName": "GE",
+            "currencyCode": "GEL",
+            "currencySymbol": "₾",
+            "flag": "https://flagcdn.com/w320/ge.png",
+            "countryCode": "+995"
+        },
+        {
+            "countryName": "Germany",
+            "shortName": "DE",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/de.png",
+            "countryCode": "+49"
+        },
+        {
+            "countryName": "Greece",
+            "shortName": "GR",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/gr.png",
+            "countryCode": "+30"
+        },
+        {
+            "countryName": "Hungary",
+            "shortName": "HU",
+            "currencyCode": "HUF",
+            "currencySymbol": "Ft",
+            "flag": "https://flagcdn.com/w320/hu.png",
+            "countryCode": "+36"
+        },
+        {
+            "countryName": "Iceland",
+            "shortName": "IS",
+            "currencyCode": "ISK",
+            "currencySymbol": "kr",
+            "flag": "https://flagcdn.com/w320/is.png",
+            "countryCode": "+354"
+        },
+        {
+            "countryName": "Ireland",
+            "shortName": "IE",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/ie.png",
+            "countryCode": "+353"
+        },
+        {
+            "countryName": "Italy",
+            "shortName": "IT",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/it.png",
+            "countryCode": "+39"
+        },
+        {
+            "countryName": "Latvia",
+            "shortName": "LV",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/lv.png",
+            "countryCode": "+371"
+        },
+        {
+            "countryName": "Lithuania",
+            "shortName": "LT",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/lt.png",
+            "countryCode": "+370"
+        },
+        {
+            "countryName": "Luxembourg",
+            "shortName": "LU",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/lu.png",
+            "countryCode": "+352"
+        },
+        {
+            "countryName": "Malta",
+            "shortName": "MT",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/mt.png",
+            "countryCode": "+356"
+        },
+        {
+            "countryName": "Moldova",
+            "shortName": "MD",
+            "currencyCode": "MDL",
+            "currencySymbol": "L",
+            "flag": "https://flagcdn.com/w320/md.png",
+            "countryCode": "+373"
+        },
+        {
+            "countryName": "Monaco",
+            "shortName": "MC",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/mc.png",
+            "countryCode": "+377"
+        },
+        {
+            "countryName": "Montenegro",
+            "shortName": "ME",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/me.png",
+            "countryCode": "+382"
+        },
+        {
+            "countryName": "Netherlands",
+            "shortName": "NL",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/nl.png",
+            "countryCode": "+31"
+        },
+        {
+            "countryName": "Norway",
+            "shortName": "NO",
+            "currencyCode": "NOK",
+            "currencySymbol": "kr",
+            "flag": "https://flagcdn.com/w320/no.png",
+            "countryCode": "+47"
+        },
+        {
+            "countryName": "Poland",
+            "shortName": "PL",
+            "currencyCode": "PLN",
+            "currencySymbol": "zł",
+            "flag": "https://flagcdn.com/w320/pl.png",
+            "countryCode": "+48"
+        },
+        {
+            "countryName": "Portugal",
+            "shortName": "PT",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/pt.png",
+            "countryCode": "+351"
+        },
+        {
+            "countryName": "Romania",
+            "shortName": "RO",
+            "currencyCode": "RON",
+            "currencySymbol": "lei",
+            "flag": "https://flagcdn.com/w320/ro.png",
+            "countryCode": "+40"
+        },
+        {
+            "countryName": "Russia",
+            "shortName": "RU",
+            "currencyCode": "RUB",
+            "currencySymbol": "₽",
+            "flag": "https://flagcdn.com/w320/ru.png",
+            "countryCode": "+7"
+        },
+        {
+            "countryName": "San Marino",
+            "shortName": "SM",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/sm.png",
+            "countryCode": "+378"
+        },
+        {
+            "countryName": "Serbia",
+            "shortName": "RS",
+            "currencyCode": "RSD",
+            "currencySymbol": "дин",
+            "flag": "https://flagcdn.com/w320/rs.png",
+            "countryCode": "+381"
+        },
+        {
+            "countryName": "Slovakia",
+            "shortName": "SK",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/sk.png",
+            "countryCode": "+421"
+        },
+        {
+            "countryName": "Slovenia",
+            "shortName": "SI",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/si.png",
+            "countryCode": "+386"
+        },
+        {
+            "countryName": "Spain",
+            "shortName": "ES",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/es.png",
+            "countryCode": "+34"
+        },
+        {
+            "countryName": "Sweden",
+            "shortName": "SE",
+            "currencyCode": "SEK",
+            "currencySymbol": "kr",
+            "flag": "https://flagcdn.com/w320/se.png",
+            "countryCode": "+46"
+        },
+        {
+            "countryName": "Switzerland",
+            "shortName": "CH",
+            "currencyCode": "CHF",
+            "currencySymbol": "CHF",
+            "flag": "https://flagcdn.com/w320/ch.png",
+            "countryCode": "+41"
+        },
+        {
+            "countryName": "Turkey",
+            "shortName": "TR",
+            "currencyCode": "TRY",
+            "currencySymbol": "₺",
+            "flag": "https://flagcdn.com/w320/tr.png",
+            "countryCode": "+90"
+        },
+        {
+            "countryName": "Ukraine",
+            "shortName": "UA",
+            "currencyCode": "UAH",
+            "currencySymbol": "₴",
+            "flag": "https://flagcdn.com/w320/ua.png",
+            "countryCode": "+380"
+        },
+        {
+            "countryName": "United Kingdom",
+            "shortName": "GB",
+            "currencyCode": "GBP",
+            "currencySymbol": "£",
+            "flag": "https://flagcdn.com/w320/gb.png",
+            "countryCode": "+44"
+        },
+        {
+            "countryName": "Vatican City",
+            "shortName": "VA",
+            "currencyCode": "EUR",
+            "currencySymbol": "€",
+            "flag": "https://flagcdn.com/w320/va.png",
+            "countryCode": "+379"
+        },
+        {
+            "countryName": "Afghanistan",
+            "shortName": "AF",
+            "currencyCode": "AFN",
+            "currencySymbol": "؋",
+            "flag": "https://flagcdn.com/w320/af.png",
+            "countryCode": "+93"
+        },
+        {
+            "countryName": "Armenia",
+            "shortName": "AM",
+            "currencyCode": "AMD",
+            "currencySymbol": "֏",
+            "flag": "https://flagcdn.com/w320/am.png",
+            "countryCode": "+374"
+        },
+        {
+            "countryName": "Azerbaijan",
+            "shortName": "AZ",
+            "currencyCode": "AZN",
+            "currencySymbol": "₼",
+            "flag": "https://flagcdn.com/w320/az.png",
+            "countryCode": "+994"
+        },
+        {
+            "countryName": "Bahrain",
+            "shortName": "BH",
+            "currencyCode": "BHD",
+            "currencySymbol": "BD",
+            "flag": "https://flagcdn.com/w320/bh.png",
+            "countryCode": "+973"
+        },
+        {
+            "countryName": "Bangladesh",
+            "shortName": "BD",
+            "currencyCode": "BDT",
+            "currencySymbol": "৳",
+            "flag": "https://flagcdn.com/w320/bd.png",
+            "countryCode": "+880"
+        },
+        {
+            "countryName": "Bhutan",
+            "shortName": "BT",
+            "currencyCode": "BTN",
+            "currencySymbol": "Nu.",
+            "flag": "https://flagcdn.com/w320/bt.png",
+            "countryCode": "+975"
+        },
+        {
+            "countryName": "Brunei",
+            "shortName": "BN",
+            "currencyCode": "BND",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/bn.png",
+            "countryCode": "+673"
+        },
+        {
+            "countryName": "Cambodia",
+            "shortName": "KH",
+            "currencyCode": "KHR",
+            "currencySymbol": "៛",
+            "flag": "https://flagcdn.com/w320/kh.png",
+            "countryCode": "+855"
+        },
+        {
+            "countryName": "China",
+            "shortName": "CN",
+            "currencyCode": "CNY",
+            "currencySymbol": "¥",
+            "flag": "https://flagcdn.com/w320/cn.png",
+            "countryCode": "+86"
+        },
+        {
+            "countryName": "Georgia",
+            "shortName": "GE",
+            "currencyCode": "GEL",
+            "currencySymbol": "₾",
+            "flag": "https://flagcdn.com/w320/ge.png",
+            "countryCode": "+995"
+        },
+        {
+            "countryName": "India",
+            "shortName": "IN",
+            "currencyCode": "INR",
+            "currencySymbol": "₹",
+            "flag": "https://flagcdn.com/w320/in.png",
+            "countryCode": "+91"
+        },
+        {
+            "countryName": "Indonesia",
+            "shortName": "ID",
+            "currencyCode": "IDR",
+            "currencySymbol": "Rp",
+            "flag": "https://flagcdn.com/w320/id.png",
+            "countryCode": "+62"
+        },
+        {
+            "countryName": "Iran",
+            "shortName": "IR",
+            "currencyCode": "IRR",
+            "currencySymbol": "﷼",
+            "flag": "https://flagcdn.com/w320/ir.png",
+            "countryCode": "+98"
+        },
+        {
+            "countryName": "Iraq",
+            "shortName": "IQ",
+            "currencyCode": "IQD",
+            "currencySymbol": "ع.د",
+            "flag": "https://flagcdn.com/w320/iq.png",
+            "countryCode": "+964"
+        },
+        {
+            "countryName": "Israel",
+            "shortName": "IL",
+            "currencyCode": "ILS",
+            "currencySymbol": "₪",
+            "flag": "https://flagcdn.com/w320/il.png",
+            "countryCode": "+972"
+        },
+        {
+            "countryName": "Japan",
+            "shortName": "JP",
+            "currencyCode": "JPY",
+            "currencySymbol": "¥",
+            "flag": "https://flagcdn.com/w320/jp.png",
+            "countryCode": "+81"
+        },
+        {
+            "countryName": "Jordan",
+            "shortName": "JO",
+            "currencyCode": "JOD",
+            "currencySymbol": "JD",
+            "flag": "https://flagcdn.com/w320/jo.png",
+            "countryCode": "+962"
+        },
+        {
+            "countryName": "Kazakhstan",
+            "shortName": "KZ",
+            "currencyCode": "KZT",
+            "currencySymbol": "₸",
+            "flag": "https://flagcdn.com/w320/kz.png",
+            "countryCode": "+7"
+        },
+        {
+            "countryName": "Kuwait",
+            "shortName": "KW",
+            "currencyCode": "KWD",
+            "currencySymbol": "KD",
+            "flag": "https://flagcdn.com/w320/kw.png",
+            "countryCode": "+965"
+        },
+        {
+            "countryName": "Kyrgyzstan",
+            "shortName": "KG",
+            "currencyCode": "KGS",
+            "currencySymbol": "лв",
+            "flag": "https://flagcdn.com/w320/kg.png",
+            "countryCode": "+996"
+        },
+        {
+            "countryName": "Laos",
+            "shortName": "LA",
+            "currencyCode": "LAK",
+            "currencySymbol": "₭",
+            "flag": "https://flagcdn.com/w320/la.png",
+            "countryCode": "+856"
+        },
+        {
+            "countryName": "Lebanon",
+            "shortName": "LB",
+            "currencyCode": "LBP",
+            "currencySymbol": "£",
+            "flag": "https://flagcdn.com/w320/lb.png",
+            "countryCode": "+961"
+        },
+        {
+            "countryName": "Malaysia",
+            "shortName": "MY",
+            "currencyCode": "MYR",
+            "currencySymbol": "RM",
+            "flag": "https://flagcdn.com/w320/my.png",
+            "countryCode": "+60"
+        },
+        {
+            "countryName": "Maldives",
+            "shortName": "MV",
+            "currencyCode": "MVR",
+            "currencySymbol": "Rf",
+            "flag": "https://flagcdn.com/w320/mv.png",
+            "countryCode": "+960"
+        },
+        {
+            "countryName": "Mongolia",
+            "shortName": "MN",
+            "currencyCode": "MNT",
+            "currencySymbol": "₮",
+            "flag": "https://flagcdn.com/w320/mn.png",
+            "countryCode": "+976"
+        },
+        {
+            "countryName": "Myanmar",
+            "shortName": "MM",
+            "currencyCode": "MMK",
+            "currencySymbol": "Ks",
+            "flag": "https://flagcdn.com/w320/mm.png",
+            "countryCode": "+95"
+        },
+        {
+            "countryName": "Nepal",
+            "shortName": "NP",
+            "currencyCode": "NPR",
+            "currencySymbol": "₨",
+            "flag": "https://flagcdn.com/w320/np.png",
+            "countryCode": "+977"
+        },
+        {
+            "countryName": "North Korea",
+            "shortName": "KP",
+            "currencyCode": "KPW",
+            "currencySymbol": "₩",
+            "flag": "https://flagcdn.com/w320/kp.png",
+            "countryCode": "+850"
+        },
+        {
+            "countryName": "Pakistan",
+            "shortName": "PK",
+            "currencyCode": "PKR",
+            "currencySymbol": "₨",
+            "flag": "https://flagcdn.com/w320/pk.png",
+            "countryCode": "+92"
+        },
+        {
+            "countryName": "Philippines",
+            "shortName": "PH",
+            "currencyCode": "PHP",
+            "currencySymbol": "₱",
+            "flag": "https://flagcdn.com/w320/ph.png",
+            "countryCode": "+63"
+        },
+        {
+            "countryName": "Qatar",
+            "shortName": "QA",
+            "currencyCode": "QAR",
+            "currencySymbol": "ر.ق",
+            "flag": "https://flagcdn.com/w320/qa.png",
+            "countryCode": "+974"
+        },
+        {
+            "countryName": "Saudi Arabia",
+            "shortName": "SA",
+            "currencyCode": "SAR",
+            "currencySymbol": "﷼",
+            "flag": "https://flagcdn.com/w320/sa.png",
+            "countryCode": "+966"
+        },
+        {
+            "countryName": "Singapore",
+            "shortName": "SG",
+            "currencyCode": "SGD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/sg.png",
+            "countryCode": "+65"
+        },
+        {
+            "countryName": "South Korea",
+            "shortName": "KR",
+            "currencyCode": "KRW",
+            "currencySymbol": "₩",
+            "flag": "https://flagcdn.com/w320/kr.png",
+            "countryCode": "+82"
+        },
+        {
+            "countryName": "Sri Lanka",
+            "shortName": "LK",
+            "currencyCode": "LKR",
+            "currencySymbol": "₨",
+            "flag": "https://flagcdn.com/w320/lk.png",
+            "countryCode": "+94"
+        },
+        {
+            "countryName": "Syria",
+            "shortName": "SY",
+            "currencyCode": "SYP",
+            "currencySymbol": "£",
+            "flag": "https://flagcdn.com/w320/sy.png",
+            "countryCode": "+963"
+        },
+        {
+            "countryName": "Tajikistan",
+            "shortName": "TJ",
+            "currencyCode": "TJS",
+            "currencySymbol": "SM",
+            "flag": "https://flagcdn.com/w320/tj.png",
+            "countryCode": "+992"
+        },
+        {
+            "countryName": "Thailand",
+            "shortName": "TH",
+            "currencyCode": "THB",
+            "currencySymbol": "฿",
+            "flag": "https://flagcdn.com/w320/th.png",
+            "countryCode": "+66"
+        },
+        {
+            "countryName": "Turkey",
+            "shortName": "TR",
+            "currencyCode": "TRY",
+            "currencySymbol": "₺",
+            "flag": "https://flagcdn.com/w320/tr.png",
+            "countryCode": "+90"
+        },
+        {
+            "countryName": "Turkmenistan",
+            "shortName": "TM",
+            "currencyCode": "TMT",
+            "currencySymbol": "m",
+            "flag": "https://flagcdn.com/w320/tm.png",
+            "countryCode": "+993"
+        },
+        {
+            "countryName": "United Arab Emirates",
+            "shortName": "AE",
+            "currencyCode": "AED",
+            "currencySymbol": "د.إ",
+            "flag": "https://flagcdn.com/w320/ae.png",
+            "countryCode": "+971"
+        },
+        {
+            "countryName": "Uzbekistan",
+            "shortName": "UZ",
+            "currencyCode": "UZS",
+            "currencySymbol": "сўм",
+            "flag": "https://flagcdn.com/w320/uz.png",
+            "countryCode": "+998"
+        },
+        {
+            "countryName": "Vietnam",
+            "shortName": "VN",
+            "currencyCode": "VND",
+            "currencySymbol": "₫",
+            "flag": "https://flagcdn.com/w320/vn.png",
+            "countryCode": "+84"
+        },
+        {
+            "countryName": "Yemen",
+            "shortName": "YE",
+            "currencyCode": "YER",
+            "currencySymbol": "﷼",
+            "flag": "https://flagcdn.com/w320/ye.png",
+            "countryCode": "+967"
+        },
+        {
+            "countryName": "Uzbekistan",
+            "shortName": "UZ",
+            "currencyCode": "UZS",
+            "currencySymbol": "лв",
+            "flag": "https://flagcdn.com/w320/uz.png",
+            "countryCode": "+998"
+        },
+        {
+            "countryName": "Vietnam",
+            "shortName": "VN",
+            "currencyCode": "VND",
+            "currencySymbol": "₫",
+            "flag": "https://flagcdn.com/w320/vn.png",
+            "countryCode": "+84"
+        },
+        {
+            "countryName": "Yemen",
+            "shortName": "YE",
+            "currencyCode": "YER",
+            "currencySymbol": "﷼",
+            "flag": "https://flagcdn.com/w320/ye.png",
+            "countryCode": "+967"
+        },
+        {
+            "countryName": "Antigua and Barbuda",
+            "shortName": "AG",
+            "currencyCode": "XCD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/ag.png",
+            "countryCode": "+1268"
+        },
+        {
+            "countryName": "Bahamas",
+            "shortName": "BS",
+            "currencyCode": "BSD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/bs.png",
+            "countryCode": "+1242"
+        },
+        {
+            "countryName": "Barbados",
+            "shortName": "BB",
+            "currencyCode": "BBD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/bb.png",
+            "countryCode": "+1246"
+        },
+        {
+            "countryName": "Belize",
+            "shortName": "BZ",
+            "currencyCode": "BZD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/bz.png",
+            "countryCode": "+501"
+        },
+        {
+            "countryName": "Canada",
+            "shortName": "CA",
+            "currencyCode": "CAD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/ca.png",
+            "countryCode": "+1"
+        },
+        {
+            "countryName": "Costa Rica",
+            "shortName": "CR",
+            "currencyCode": "CRC",
+            "currencySymbol": "₡",
+            "flag": "https://flagcdn.com/w320/cr.png",
+            "countryCode": "+506"
+        },
+        {
+            "countryName": "Cuba",
+            "shortName": "CU",
+            "currencyCode": "CUP",
+            "currencySymbol": "₱",
+            "flag": "https://flagcdn.com/w320/cu.png",
+            "countryCode": "+53"
+        },
+        {
+            "countryName": "Dominica",
+            "shortName": "DM",
+            "currencyCode": "XCD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/dm.png",
+            "countryCode": "+1767"
+        },
+        {
+            "countryName": "Dominican Republic",
+            "shortName": "DO",
+            "currencyCode": "DOP",
+            "currencySymbol": "RD$",
+            "flag": "https://flagcdn.com/w320/do.png",
+            "countryCode": "+1"
+        },
+        {
+            "countryName": "El Salvador",
+            "shortName": "SV",
+            "currencyCode": "SVC",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/sv.png",
+            "countryCode": "+503"
+        },
+        {
+            "countryName": "Grenada",
+            "shortName": "GD",
+            "currencyCode": "XCD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/gd.png",
+            "countryCode": "+1473"
+        },
+        {
+            "countryName": "Guatemala",
+            "shortName": "GT",
+            "currencyCode": "GTQ",
+            "currencySymbol": "Q",
+            "flag": "https://flagcdn.com/w320/gt.png",
+            "countryCode": "+502"
+        },
+        {
+            "countryName": "Haiti",
+            "shortName": "HT",
+            "currencyCode": "HTG",
+            "currencySymbol": "G",
+            "flag": "https://flagcdn.com/w320/ht.png",
+            "countryCode": "+509"
+        },
+        {
+            "countryName": "Honduras",
+            "shortName": "HN",
+            "currencyCode": "HNL",
+            "currencySymbol": "L",
+            "flag": "https://flagcdn.com/w320/hn.png",
+            "countryCode": "+504"
+        },
+        {
+            "countryName": "Jamaica",
+            "shortName": "JM",
+            "currencyCode": "JMD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/jm.png",
+            "countryCode": "+1"
+        },
+        {
+            "countryName": "Mexico",
+            "shortName": "MX",
+            "currencyCode": "MXN",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/mx.png",
+            "countryCode": "+52"
+        },
+        {
+            "countryName": "Nicaragua",
+            "shortName": "NI",
+            "currencyCode": "NIO",
+            "currencySymbol": "C$",
+            "flag": "https://flagcdn.com/w320/ni.png",
+            "countryCode": "+505"
+        },
+        {
+            "countryName": "Panama",
+            "shortName": "PA",
+            "currencyCode": "PAB",
+            "currencySymbol": "B/.",
+            "flag": "https://flagcdn.com/w320/pa.png",
+            "countryCode": "+507"
+        },
+        {
+            "countryName": "Saint Kitts and Nevis",
+            "shortName": "KN",
+            "currencyCode": "XCD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/kn.png",
+            "countryCode": "+1869"
+        },
+        {
+            "countryName": "Saint Lucia",
+            "shortName": "LC",
+            "currencyCode": "XCD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/lc.png",
+            "countryCode": "+1758"
+        },
+        {
+            "countryName": "Saint Vincent and the Grenadines",
+            "shortName": "VC",
+            "currencyCode": "XCD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/vc.png",
+            "countryCode": "+1784"
+        },
+        {
+            "countryName": "Trinidad and Tobago",
+            "shortName": "TT",
+            "currencyCode": "TTD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/tt.png",
+            "countryCode": "+1"
+        },
+        {
+            "countryName": "United States",
+            "shortName": "US",
+            "currencyCode": "USD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/us.png",
+            "countryCode": "+1"
+        },
+        {
+            "countryName": "Argentina",
+            "shortName": "AR",
+            "currencyCode": "ARS",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/ar.png",
+            "countryCode": "+54"
+        },
+        {
+            "countryName": "Bolivia",
+            "shortName": "BO",
+            "currencyCode": "BOB",
+            "currencySymbol": "Bs.",
+            "flag": "https://flagcdn.com/w320/bo.png",
+            "countryCode": "+591"
+        },
+        {
+            "countryName": "Brazil",
+            "shortName": "BR",
+            "currencyCode": "BRL",
+            "currencySymbol": "R$",
+            "flag": "https://flagcdn.com/w320/br.png",
+            "countryCode": "+55"
+        },
+        {
+            "countryName": "Chile",
+            "shortName": "CL",
+            "currencyCode": "CLP",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/cl.png",
+            "countryCode": "+56"
+        },
+        {
+            "countryName": "Colombia",
+            "shortName": "CO",
+            "currencyCode": "COP",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/co.png",
+            "countryCode": "+57"
+        },
+        {
+            "countryName": "Ecuador",
+            "shortName": "EC",
+            "currencyCode": "USD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/ec.png",
+            "countryCode": "+593"
+        },
+        {
+            "countryName": "Guyana",
+            "shortName": "GY",
+            "currencyCode": "GYD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/gy.png",
+            "countryCode": "+592"
+        },
+        {
+            "countryName": "Paraguay",
+            "shortName": "PY",
+            "currencyCode": "PYG",
+            "currencySymbol": "Gs",
+            "flag": "https://flagcdn.com/w320/py.png",
+            "countryCode": "+595"
+        },
+        {
+            "countryName": "Peru",
+            "shortName": "PE",
+            "currencyCode": "PEN",
+            "currencySymbol": "S/.",
+            "flag": "https://flagcdn.com/w320/pe.png",
+            "countryCode": "+51"
+        },
+        {
+            "countryName": "Suriname",
+            "shortName": "SR",
+            "currencyCode": "SRD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/sr.png",
+            "countryCode": "+597"
+        },
+        {
+            "countryName": "Uruguay",
+            "shortName": "UY",
+            "currencyCode": "UYU",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/uy.png",
+            "countryCode": "+598"
+        },
+        {
+            "countryName": "Venezuela",
+            "shortName": "VE",
+            "currencyCode": "VES",
+            "currencySymbol": "Bs.S",
+            "flag": "https://flagcdn.com/w320/ve.png",
+            "countryCode": "+58"
+        },
+        {
+            "countryName": "Australia",
+            "shortName": "AU",
+            "currencyCode": "AUD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/au.png",
+            "countryCode": "+61"
+        },
+        {
+            "countryName": "Fiji",
+            "shortName": "FJ",
+            "currencyCode": "FJD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/fj.png",
+            "countryCode": "+679"
+        },
+        {
+            "countryName": "Kiribati",
+            "shortName": "KI",
+            "currencyCode": "AUD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/ki.png",
+            "countryCode": "+686"
+        },
+        {
+            "countryName": "Marshall Islands",
+            "shortName": "MH",
+            "currencyCode": "USD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/mh.png",
+            "countryCode": "+692"
+        },
+        {
+            "countryName": "Micronesia",
+            "shortName": "FM",
+            "currencyCode": "USD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/fm.png",
+            "countryCode": "+691"
+        },
+        {
+            "countryName": "Nauru",
+            "shortName": "NR",
+            "currencyCode": "AUD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/nr.png",
+            "countryCode": "+674"
+        },
+        {
+            "countryName": "New Zealand",
+            "shortName": "NZ",
+            "currencyCode": "NZD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/nz.png",
+            "countryCode": "+64"
+        },
+        {
+            "countryName": "Palau",
+            "shortName": "PW",
+            "currencyCode": "USD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/pw.png",
+            "countryCode": "+680"
+        },
+        {
+            "countryName": "Papua New Guinea",
+            "shortName": "PG",
+            "currencyCode": "PGK",
+            "currencySymbol": "K",
+            "flag": "https://flagcdn.com/w320/pg.png",
+            "countryCode": "+675"
+        },
+        {
+            "countryName": "Samoa",
+            "shortName": "WS",
+            "currencyCode": "WST",
+            "currencySymbol": "T",
+            "flag": "https://flagcdn.com/w320/ws.png",
+            "countryCode": "+685"
+        },
+        {
+            "countryName": "Solomon Islands",
+            "shortName": "SB",
+            "currencyCode": "SBD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/sb.png",
+            "countryCode": "+677"
+        },
+        {
+            "countryName": "Tonga",
+            "shortName": "TO",
+            "currencyCode": "TOP",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/to.png",
+            "countryCode": "+676"
+        },
+        {
+            "countryName": "Tuvalu",
+            "shortName": "TV",
+            "currencyCode": "AUD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/tv.png",
+            "countryCode": "+688"
+        },
+        {
+            "countryName": "Vanuatu",
+            "shortName": "VU",
+            "currencyCode": "VUV",
+            "currencySymbol": "Vt",
+            "flag": "https://flagcdn.com/w320/vu.png",
+            "countryCode": "+678"
+        },
+        {
+            "countryName": "Antarctica",
+            "shortName": "AQ",
+            "currencyCode": "USD",
+            "currencySymbol": "$",
+            "flag": "https://flagcdn.com/w320/aq.png",
+            "countryCode": "+672"
+        }
+    ]
+}

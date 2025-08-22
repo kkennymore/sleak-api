@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-dlq-consumer
+  labels:
+    app: myapp-dlq-consumer
+spec:
+  replicas: {{ .Values.dlqConsumer.replicas }}
+  selector:
+    matchLabels:
+      app: myapp-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: myapp-dlq-consumer
+    spec:
+      containers:
+      - name: myapp-dlq-consumer
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"

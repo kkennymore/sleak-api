@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-userdeletedaccountsmodel-main-consumer
+  labels:
+    app: hitekapp-userdeletedaccountsmodel-main-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-userdeletedaccountsmodel-main-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-userdeletedaccountsmodel-main-consumer
+    spec:
+      containers:
+      - name: hitekapp-userdeletedaccountsmodel-main-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

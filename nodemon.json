@@ -1,0 +1,25 @@
+{
+    "watch": [
+      "app.js",
+      "core",
+      "config",
+      "controllers",
+      "models",
+      "routes",
+      "middlewares",
+      "utils",
+      "cli",
+      "bootstrap",
+      "_test_",
+      ".env",
+      "docs"
+    ],
+    "ext": "js,json",
+    "ignore": [
+      "node_modules",
+      "logs",
+      ".git"
+    ],
+    "exec": "node app.js"
+  }
+  

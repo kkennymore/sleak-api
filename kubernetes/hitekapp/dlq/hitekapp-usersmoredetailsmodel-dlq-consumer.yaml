@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-usersmoredetailsmodel-dlq-consumer
+  labels:
+    app: hitekapp-usersmoredetailsmodel-dlq-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-usersmoredetailsmodel-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-usersmoredetailsmodel-dlq-consumer
+    spec:
+      containers:
+      - name: hitekapp-usersmoredetailsmodel-dlq-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

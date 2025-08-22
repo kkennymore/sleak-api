@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-forumfilesmodel-dlq-consumer
+  labels:
+    app: hitekapp-forumfilesmodel-dlq-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-forumfilesmodel-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-forumfilesmodel-dlq-consumer
+    spec:
+      containers:
+      - name: hitekapp-forumfilesmodel-dlq-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

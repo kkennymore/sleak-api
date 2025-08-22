@@ -1,0 +1,37 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    kubeletConfigPatches:
+      - |
+        kind: KubeletConfiguration
+        maxPods: 3000
+    extraPortMappings:
+      - containerPort: 9000   # Portainer UI
+        hostPort: 9000
+        protocol: TCP
+      - containerPort: 9443   # Portainer HTTPS
+        hostPort: 9443
+        protocol: TCP
+      - containerPort: 9001   # Portainer Agent
+        hostPort: 9001
+        protocol: TCP
+    extraMounts:
+      - hostPath: /var/run/docker.sock
+        containerPath: /var/run/docker.sock
+    # Give the control-plane node more CPU/memory
+    # so it can host more pods without scheduling issues
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+            authorization-mode: "AlwaysAllow"
+containerdConfigPatches:
+  - |-
+    [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
+      SystemdCgroup = true
+networking:
+  apiServerAddress: "0.0.0.0"
+  apiServerPort: 6443

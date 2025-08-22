@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-calleventsmodel-main-consumer
+  labels:
+    app: hitekapp-calleventsmodel-main-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-calleventsmodel-main-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-calleventsmodel-main-consumer
+    spec:
+      containers:
+      - name: hitekapp-calleventsmodel-main-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

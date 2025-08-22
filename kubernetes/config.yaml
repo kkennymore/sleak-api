@@ -1,0 +1,93 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-config
+data:
+  mosquitto.conf: |
+    persistence true
+    persistence_location /mosquitto/data/
+    log_dest stdout
+    listener 1883
+    allow_anonymous true
+
+  APP_NAME: "oaad-node-api"
+  NODE_ENV: "development"
+  SERVER_PORT: "3005"
+  LOG_ERRORS: "true"
+  LOG_REQUESTS: "true"
+  ERROR_DISPLAY: "true"
+
+  MQTT_BROKER_URL: "209.50.54.192:1883"
+  RESPONSE_DATA_FORMAT: "json"
+
+  EMQX_LISTENER__TCP__EXTERNAL: "1883"
+  EMQX_LISTENER__SSL__EXTERNAL: "8883"
+  EMQX_LISTENER__WS__EXTERNAL: "8083"
+  EMQX_LISTENER__WSS__EXTERNAL: "8084"
+  EMQX_WEB_DASHBOARD_PORT: "18083"
+  EMQX_DASHBOARD__DEFAULT_USERNAME: "kkennymore"
+  EMQX_DASHBOARD__DEFAULT_PASSWORD: "Etiosa1987"
+  EMQX_CONTAINER_NAME: "emqx_mqtt_webmanager_container"
+
+  SMTP_HOST: "hitekfinancials.com"
+  SMTP_PORT: "465"
+  EMAIL_USER: "noreply@hitekfinancials.com"
+  EMAIL_PASSWORD: "Etiosa1987@@"
+  SMTP_FROM: "noreply@hitekfinancials.com"
+  IS_SECURE: "true"
+
+  LOCALHOST: "127.0.0.1"
+
+  DB_TYPE: "mysql"
+  DB_PORT: "3306"
+  DB_USER: "kkennymore"
+  DB_PASSWORD: "Etiosa1987"
+  DB_NAME: "oaadsystem"
+  MYSQL_HOST: "mysql_container"
+  MYSQL_PORT: "3306"
+
+  SLACK_HOOK: ""
+
+  GRAFANA_CONTAINER_NAME: "grafana_container"
+  MYSQL_CONTAINER_NAME: "mysql_container"
+  PHPMYADMIN_CONTAINER_NAME: "phpmyadmin_container"
+  PROMETHEUS_CONTAINER_NAME: "prometheus_container"
+  REDIS_CONTAINER_NAME: "redis_container"
+  PORTAINER_CONTAINER_NAME: "portainer_container"
+  MOSQUITTO_CONTAINER_NAME: "mqtt_mosquito_container"
+
+  REDIS_HOST: "redis_container"
+  REDIS_PORT: "6379"
+
+  USE_FILEBASE_REDIS: "false"
+  USE_LRU_REDIS: "false"
+  USE_REDIS: "true"
+  USE_UPSTASH_REDIS: "false"
+  UPSTASH_REDIS_URL: "https://maximum-camel-8387.upstash.io"
+  UPSTASH_TOKEN: "ASDDAAIjcDFjNzBlOTg0MWFhN2I0N2YwYjRkMWE3YTFmZjc4OTk1MHAxMA"
+
+  USE_SOCKET: "true"
+
+  LOGIN_SECTION_TOKEN_EXPIRATION_TIME: "30"
+  OTP_EXPIRATION_TIME: "20"
+  REFRESH_TOKEN_EXPIRATION_TIME: "7"
+
+  JWT_SECRET: "4e5feb26f081391aefe6a4bd410aaa97e84f7425e54a26fb66264d59aa85c8c5003fa18ace5a50cb"
+
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_MANAGEMENT_PORT: "15672"
+  RABBITMQ_HOST: "rabbitmq_container"
+  RABBITMQ_USER: "kkennymore"
+  RABBITMQ_PASSWORD: "Etiosa1987"
+  RABBITMQ_CONTAINER_NAME: "rabbitmq_container"
+  RABBITMQ_DEFAULT_USER: "kkennymore"
+  RABBITMQ_DEFAULT_PASS: "Etiosa1987"
+  USE_RABBITMQ: "true"
+
+  MOSQUITTO_PORT: "1884"
+  MOSQUITTO_WS_PORT: "9001"
+
+  PHPMYADMIN_PORT: "8081"
+  PROMETHEUS_PORT: ""
+  GRAFANA_PORT: "3001"
+  PORTAINER_PORT: "9000"

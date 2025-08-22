@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana
+          args: ["grafana-server", "--port", "$(GRAFANA_PORT)", "--appendonly", "yes"]
+          ports:
+            - containerPort: 8081  # Hardcoded for Kubernetes networking
+              name: grafana-port
+          envFrom:
+            - configMapRef:
+                name: env-config
+          resources:
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+spec:
+  selector:
+    app: grafana
+  ports:
+    - port: 8081
+      targetPort: 8081
+      name: grafana

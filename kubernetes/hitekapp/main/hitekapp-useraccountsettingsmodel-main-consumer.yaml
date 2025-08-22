@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-useraccountsettingsmodel-main-consumer
+  labels:
+    app: hitekapp-useraccountsettingsmodel-main-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-useraccountsettingsmodel-main-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-useraccountsettingsmodel-main-consumer
+    spec:
+      containers:
+      - name: hitekapp-useraccountsettingsmodel-main-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

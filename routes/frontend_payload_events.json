@@ -1,0 +1,97 @@
+[
+    {
+        "event": "call:getRouterRtpCapabilities",
+        "data": {
+            "callId": "abc123"
+        }
+    },
+    {
+        "event": "call:routerRtpCapabilities",
+        "data": {
+            "rtpCapabilities": {}
+        }
+    },
+    {
+        "event": "call:createTransport",
+        "data": {
+            "callId": "abc123",
+            "direction": "send"
+        }
+    },
+    {
+        "event": "call:sendTransportCreated",
+        "data": {
+            "id": "...",
+            "iceParameters": {},
+            "iceCandidates": [],
+            "dtlsParameters": {}
+        }
+    },
+    {
+        "event": "call:connectTransport",
+        "data": {
+            "callId": "abc123",
+            "direction": "send",
+            "dtlsParameters": {}
+        }
+    },
+    {
+        "event": "call:produce",
+        "data": {
+            "callId": "abc123",
+            "kind": "video",
+            "rtpParameters": {}
+        }
+    },
+    {
+        "event": "call:produced",
+        "data": {
+            "producerId": "..."
+        }
+    },
+    {
+        "event": "call:createTransport",
+        "data": {
+            "callId": "abc123",
+            "direction": "recv"
+        }
+    },
+    {
+        "event": "call:consume",
+        "data": {
+            "callId": "abc123",
+            "producerId": "...",
+            "rtpCapabilities": {}
+        }
+    },
+    {
+        "event": "call:consume",
+        "data": {
+            "callId": "abc123",
+            "producerId": "...",
+            "rtpCapabilities": {}
+        }
+    },
+    {
+        "event": "call:consumed",
+        "data": {
+            "id": "...",
+            "producerId": "...",
+            "kind": "video",
+            "rtpParameters": {}
+        }
+    },
+    {
+        "event": "call:recording_start",
+        "data": {
+            "callId": "abc123",
+            "kind": "video"
+        }
+    },
+    {
+        "event": "call:recording_stop",
+        "data": {
+            "callId": "abc123"
+        }
+    }
+]

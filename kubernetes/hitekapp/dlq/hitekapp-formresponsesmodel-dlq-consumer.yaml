@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-formresponsesmodel-dlq-consumer
+  labels:
+    app: hitekapp-formresponsesmodel-dlq-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-formresponsesmodel-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-formresponsesmodel-dlq-consumer
+    spec:
+      containers:
+      - name: hitekapp-formresponsesmodel-dlq-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

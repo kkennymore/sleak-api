@@ -1,0 +1,11 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+[class^="col-"] {
+  flex: 1;
+  padding: 10px;
+}
+.col-12 {
+  flex: 0 0 100%;
+}

@@ -1,0 +1,25 @@
+{{- range $model, $config := .Values.consumer }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-consumer-{{ $model }}
+  labels:
+    app: myapp-consumer-{{ $model }}
+spec:
+  replicas: {{ $config.replicas }}
+  selector:
+    matchLabels:
+      app: myapp-consumer-{{ $model }}
+  template:
+    metadata:
+      labels:
+        app: myapp-consumer-{{ $model }}
+    spec:
+      containers:
+      - name: myapp-consumer
+        image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}"
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+{{- end }}

@@ -1,0 +1,191 @@
+services:
+  api_container:
+    container_name: ${API_CONTAINER_NAME}
+    build: .
+    command: npx nodemon app.js
+    ports:
+      - "${LOCALHOST}:${SERVER_PORT}:${SERVER_PORT}"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./docker_data/app_data:/app/template/assets
+    environment:
+      - NODE_ENV=development
+      - DB_TYPE=${DB_TYPE}
+      - REDIS_URL=redis://redis:${REDIS_PORT}
+    depends_on:
+      - redis
+      - mysql
+      - rabbitmq
+    networks:
+      - monitoring
+
+  redis:
+    container_name: ${REDIS_CONTAINER_NAME}
+    image: redis
+    ports:
+      - "${LOCALHOST}:${REDIS_PORT}:${REDIS_PORT}"
+    volumes:
+      - ./docker_data/redis:/data
+    command: redis-server --appendonly yes
+    networks:
+      - monitoring
+
+  rabbitmq:
+    container_name: ${RABBITMQ_CONTAINER_NAME}
+    image: rabbitmq:3-management
+    ports:
+      - "${LOCALHOST}:${RABBITMQ_PORT}:${RABBITMQ_PORT}"         # AMQP port
+      - "${LOCALHOST}:${RABBITMQ_MANAGEMENT_PORT}:${RABBITMQ_MANAGEMENT_PORT}" # Management UI port
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - ./docker_data/rabbitmq:/var/lib/rabbitmq  # RabbitMQ persistent data
+    # This will fix permissions before starting RabbitMQ
+    entrypoint: >
+      sh -c "chown 999:999 /var/lib/rabbitmq/.erlang.cookie &&
+            chmod 600 /var/lib/rabbitmq/.erlang.cookie &&
+            exec rabbitmq-server --loopback-users none"
+    networks:
+      - monitoring
+
+
+  emqx:
+    container_name: ${EMQX_CONTAINER_NAME}
+    image: emqx/emqx:5.6.0
+    restart: always
+    ports:
+      - "${LOCALHOST:-127.0.0.1}:${EMQX_LISTENER__TCP__EXTERNAL}:1883"       # MQTT
+      - "${LOCALHOST:-127.0.0.1}:${EMQX_LISTENER__SSL__EXTERNAL}:8883"       # MQTT over TLS
+      - "${LOCALHOST:-127.0.0.1}:${EMQX_LISTENER__WS__EXTERNAL}:8083"       # WebSocket
+      - "${LOCALHOST:-127.0.0.1}:${EMQX_LISTENER__WSS__EXTERNAL}:8084"       # WebSocket over TLS
+      - "${LOCALHOST:-127.0.0.1}:${EMQX_WEB_DASHBOARD_PORT}:18083"           # Dashboard UI
+    environment:
+      EMQX_NAME: ${EMQX_CONTAINER_NAME}
+      EMQX_NODE__COOKIE: emqxsecretcookie
+      EMQX_LISTENER__TCP__EXTERNAL: ${EMQX_LISTENER__TCP__EXTERNAL}
+      EMQX_LISTENER__SSL__EXTERNAL: ${EMQX_LISTENER__SSL__EXTERNAL}
+      EMQX_LISTENER__WS__EXTERNAL: ${EMQX_LISTENER__WS__EXTERNAL}
+      EMQX_LISTENER__WSS__EXTERNAL: ${EMQX_LISTENER__WSS__EXTERNAL}
+      EMQX_DASHBOARD__DEFAULT_USERNAME: ${EMQX_DASHBOARD__DEFAULT_USERNAME:-admin}
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_DASHBOARD__DEFAULT_PASSWORD:-public}
+    volumes:
+      - ./docker_data/emqx:/opt/emqx/data
+    depends_on:
+      - rabbitmq
+      - mosquitto
+    networks:
+      - monitoring
+
+  mysql:
+    container_name: ${MYSQL_CONTAINER_NAME}
+    image: mysql:8
+    restart: always
+    security_opt:
+      - seccomp=unconfined
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "${DB_HOST}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment:
+      MYSQL_HOST: ${DB_HOST}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_USER_PASSWORD}
+      MYSQL_SSL_DISABLED: "true"
+      MYSQL_ALLOW_EMPTY_PASSWORD: "no"
+    ports:
+      - "${LOCALHOST}:${DB_PORT}:3306"
+    volumes:
+      - ./docker_data/mysql:/var/lib/mysql
+    networks:
+      - monitoring
+
+  phpmyadmin:
+    container_name: ${PHPMYADMIN_CONTAINER_NAME}
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    ports:
+      - "${LOCALHOST}:${PHPMYADMIN_PORT}:80"
+    environment:
+      PMA_HOST: ${MYSQL_CONTAINER_NAME}
+      PMA_PORT: ${DB_PORT}
+      PMA_ALLOW_NO_PASSWORD: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - monitoring
+    volumes:
+      - ./docker_data/phpmyadmin/uploads:/var/www/html/uploads
+    command: >
+      bash -c "echo 'ServerName localhost' >> /etc/apache2/apache2.conf && 
+      echo '<?php' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"blowfish_secret\"] = \"gK!8t39Vx2$zP@lwQ9mNe#7KsFg$1ZrM\";' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"Servers\"][1][\"port\"] = \"${DB_PORT}\";' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"Servers\"][1][\"user\"] = \"${DB_USER}\";' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"Servers\"][1][\"password\"] = \"${DB_USER_PASSWORD}\";' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"Servers\"][1][\"host\"] = \"${MYSQL_CONTAINER_NAME}\";' >> /etc/phpmyadmin/config.secret.inc.php && 
+      echo '"\$"cfg[\"Servers\"][1][\"AllowRoot\"] = false;' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"Servers\"][1][\"AllowDeny\"][\"order\"] = \"deny,allow\";' >> /etc/phpmyadmin/config.secret.inc.php &&
+      echo '"\$"cfg[\"Servers\"][1][\"AllowDeny\"][\"rules\"] = [\"deny root@%\",\"allow *@%\",];' >> /etc/phpmyadmin/config.secret.inc.php &&
+      apache2-foreground"
+
+  mosquitto:
+    container_name: ${MOSQUITTO_CONTAINER_NAME}
+    image: eclipse-mosquitto:latest
+    restart: always
+    ports:
+      - "${LOCALHOST}:${MOSQUITTO_PORT}:1883"           # MQTT port
+      - "${LOCALHOST}:${MOSQUITTO_WS_PORT}:9001"       # WebSocket port (optional)
+    volumes:
+      - ./docker_data/mosquitto/config:/mosquitto/config
+      - ./docker_data/mosquitto/data:/mosquitto/data
+      - ./docker_data/mosquitto/log:/mosquitto/log
+    networks:
+      - monitoring
+
+  prometheus:
+    container_name: ${PROMETHEUS_CONTAINER_NAME}
+    image: prom/prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "${LOCALHOST}:${PROMETHEUS_PORT}:9090"
+    networks:
+      - monitoring
+
+  grafana:
+    container_name: ${GRAFANA_CONTAINER_NAME}
+    image: grafana/grafana
+    ports:
+      - "${LOCALHOST}:${GRAFANA_PORT}:3000"
+    environment:
+      - DB_TYPE=${DB_TYPE}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+    volumes:
+      - ./docker_data/grafana/datasources/datasources.yaml.template:/etc/grafana/provisioning/datasources/datasources.yaml.template
+    networks:
+      - monitoring
+
+  portainer:
+    container_name: ${PORTAINER_CONTAINER_NAME}
+    image: portainer/portainer-ce
+    restart: always
+    ports:
+      - "${LOCALHOST}:${PORTAINER_PORT}:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker_data/portainer:/data
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
+    driver: bridge

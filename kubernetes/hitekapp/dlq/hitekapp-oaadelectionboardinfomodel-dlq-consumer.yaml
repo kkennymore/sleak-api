@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-oaadelectionboardinfomodel-dlq-consumer
+  labels:
+    app: hitekapp-oaadelectionboardinfomodel-dlq-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-oaadelectionboardinfomodel-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-oaadelectionboardinfomodel-dlq-consumer
+    spec:
+      containers:
+      - name: hitekapp-oaadelectionboardinfomodel-dlq-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

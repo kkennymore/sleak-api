@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portainer
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: portainer
+  template:
+    metadata:
+      labels:
+        app: portainer
+    spec:
+      containers:
+        - name: portainer
+          image: portainer/portainer-ce
+          args: ["portainer-server", "--port", "$(PORTAINER_PORT)", "--appendonly", "yes"]
+          ports:
+            - containerPort: 9001  # Hardcoded for Kubernetes networking
+              name: portainer-port
+          envFrom:
+            - configMapRef:
+                name: env-config
+          resources:
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portainer
+spec:
+  selector:
+    app: portainer
+  ports:
+    - port: 9001
+      targetPort: 9001
+      name: portainer
+

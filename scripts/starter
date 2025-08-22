@@ -1,0 +1,853 @@
+#!/bin/bash
+# sh app api="npm run db:setup" 
+#!/usr/bin/env bash
+set -euo pipefail
+# Determine the parent directory of the script location
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+export zP="$ROOT_DIR/.env"
+# === Config ===
+SQL_FOLDER="$ROOT_DIR/cli"
+MODEL_FOLDER="$ROOT_DIR/src/models"
+TEST_FOLDER="$ROOT_DIR/_test_"
+QUEUE_DATA_DIR="$ROOT_DIR/config"
+mkdir -p "$QUEUE_DATA_DIR"
+QUEUE_DATA_FILE="$QUEUE_DATA_DIR/queueData.js"
+
+mkdir -p "$MODEL_FOLDER"
+mkdir -p "$TEST_FOLDER"
+# === Utility Functions ===
+
+log() { echo "▶ $*"; }
+
+ACTION=${1:-}
+VALUE=${2:-}
+
+DEPLOYMENT_NAMESPACE="default"
+DEPLOYMENT_NAME=""
+
+# Directories for generated files
+dlq_dir="$ROOT_DIR/kubernetes/hitekapp/dlq"
+main_dir="$ROOT_DIR/kubernetes/hitekapp/main"
+
+# Define target file path
+CONFIG_DIR="$ROOT_DIR/docker_data/mosquitto/config"
+# Create directory if it doesn't exist
+mkdir -p "$CONFIG_DIR"
+
+CONFIG_FILE="$CONFIG_DIR/mosquitto.conf"
+
+STAGE() {
+  echo -e "\n\033[1;34m==> $1\033[0m"
+}
+
+error() {
+  echo -e "\n\033[1;31m❌ $1\033[0m"
+}
+
+info() {
+  echo -e "\033[1;32m$1\033[0m"
+}
+
+check_docker_access() {
+  if ! docker ps >/dev/null 2>&1; then
+    error "Cannot access Docker. Make sure your user is in the 'docker' group."
+    echo "You can fix this with:"
+    echo "  sudo usermod -aG docker \$USER && newgrp docker"
+    echo "Then restart your shell session and try again."
+    exit 1
+  fi
+}
+
+install_if_missing() {
+  local cmd="$1"
+  local name="$2"
+  local install_cmd="$3"
+
+  if ! command -v "$cmd" &>/dev/null; then
+    STAGE "$name is not installed. Installing..."
+    eval "$install_cmd"
+  else
+    echo "$name is already installed."
+  fi
+}
+
+ensure_kind_installed() {
+  install_if_missing "kind" "Kind" "
+    curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.22.0/kind-linux-amd64 &&
+    chmod +x ./kind &&
+    sudo mv ./kind /usr/local/bin/kind"
+}
+
+ensure_kind_cluster() {
+  if ! kind get clusters | grep -q '^kind$'; then
+    STAGE "Creating Kind cluster named 'kind'..."
+    docker pull kindest/node:v1.29.2
+    kind create cluster --verbosity 3
+  else
+    echo "Kind cluster already exists."
+  fi
+
+  STAGE "Setting kubectl context to kind-kind"
+  kubectl config use-context kind-kind
+}
+start_services() {
+  sudo setenforce 0
+
+  STAGE "Checking and installing prerequisites..."
+  check_docker_access
+
+  mosquito_config
+
+  install_if_missing "docker-compose" "Docker Compose" "sudo dnf install -y docker-compose"
+  install_if_missing "kubectl" "Kubectl" "
+    curl -LO \"https://dl.k8s.io/release/\$(curl -sL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl\" &&
+    chmod +x kubectl && sudo mv kubectl /usr/local/bin/kubectl"
+  
+  ensure_kind_installed
+  ensure_kind_cluster
+
+  STAGE "Installing Metrics Server..."
+  if ! kubectl get deployment metrics-server -n kube-system &>/dev/null; then
+    kubectl apply -f "$ROOT_DIR/kubernetes/components.yaml"
+  else
+    echo "Metrics Server is already running."
+  fi
+
+  STAGE "Stopping any running Docker Compose services..."
+  docker-compose -f "$ROOT_DIR/docker-compose.yml" down || true
+
+  STAGE "Building and starting Docker Compose services..."
+  docker-compose -f "$ROOT_DIR/docker-compose.yml" up --build -d
+
+  if [ -f "$ROOT_DIR/.env" ] && [ -f "$ROOT_DIR/kubernetes/configmap.yaml" ]; then
+    STAGE "Generating kubernetes/config.yaml from .env variables..."
+    export $(grep -vE '^\s*#' "$ROOT_DIR/.env" | grep '=' | sed 's/[[:space:]]*#.*//' | xargs)
+    envsubst < "$ROOT_DIR/kubernetes/configmap.yaml" > "$ROOT_DIR/kubernetes/config.yaml"
+    echo "Generated $ROOT_DIR/kubernetes/config.yaml"
+  else
+    echo "Missing .env or kubernetes/configmap.yaml. Skipping configmap generation."
+  fi
+
+  STAGE "Applying Kubernetes YAML manifests (recursive search up to 4 levels deep)..."
+  if [ -d "$ROOT_DIR/kubernetes" ]; then
+    # Find all .yaml files up to 4 levels deep
+    find "$ROOT_DIR/kubernetes" -maxdepth 4 -type f -name "*.yaml" | while read -r yaml; do
+      # Skip kind-config.yaml
+      if [[ "$yaml" == *kind-config.yaml ]]; then
+        echo "Skipping $yaml (Kind cluster config, not a K8s manifest)"
+        continue
+      fi
+
+      echo "Applying $yaml"
+      if [[ "$yaml" == *components.yaml ]]; then
+        kubectl apply -f "$yaml"
+      else
+        kubectl apply -f "$yaml" -n "$DEPLOYMENT_NAMESPACE"
+      fi
+    done
+
+    # Apply generated configmap
+    if [ -f "$ROOT_DIR/kubernetes/config.yaml" ]; then
+      kubectl apply -f "$ROOT_DIR/kubernetes/config.yaml" -n "$DEPLOYMENT_NAMESPACE"
+    fi
+  else
+    error "Directory '$ROOT_DIR/kubernetes/' does not exist."
+    exit 1
+  fi
+
+  STAGE "✅ All done. Kubernetes and Docker services are running!"
+}
+
+
+stop_services() {
+  STAGE "Stopping Docker Compose services..."
+  docker-compose -f "$ROOT_DIR/docker-compose.yml" down || true
+  STAGE "Deleting unuse data..."
+  docker system prune
+  STAGE "Deleting Kubernetes resources in namespace '$DEPLOYMENT_NAMESPACE'"
+  if [ -d "$ROOT_DIR/kubernetes" ]; then
+    for yaml in "$ROOT_DIR"/kubernetes/*.yaml; do
+      echo "Deleting $yaml"
+      kubectl delete -f "$yaml" -n "$DEPLOYMENT_NAMESPACE" || true
+    done
+  fi
+
+  if kind get clusters | grep -q 'kind'; then
+    STAGE "Remove Kind cluster?"
+    read -rp "Delete the 'kind' cluster? [y/N]: " answer
+    if [[ "$answer" =~ ^[Yy]$ ]]; then
+      kind delete cluster --name kind
+    else
+      echo "Skipping Kind cluster deletion."
+    fi
+  fi
+
+  STAGE "✅ All services have been stopped and cleaned."
+}
+
+auto_detect_deployment_name() {
+  if [ -z "$DEPLOYMENT_NAME" ]; then
+    mapfile -t deployments < <(kubectl get deployments -n "$DEPLOYMENT_NAMESPACE" -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}')
+    if [ "${#deployments[@]}" -eq 0 ]; then
+      error "No deployments found in namespace '$DEPLOYMENT_NAMESPACE'."
+      exit 1
+    fi
+    for i in "${!deployments[@]}"; do
+      echo "$((i + 1))) ${deployments[$i]}"
+    done
+    read -rp "Enter number to select deployment: " idx
+    DEPLOYMENT_NAME="${deployments[$((idx - 1))]}"
+  fi
+}
+
+scale_deployment() {
+  auto_detect_deployment_name
+
+  if ! [[ "$VALUE" =~ ^-?[0-9]+$ ]]; then
+    error "Please provide a numeric value for scaling."
+    exit 1
+  fi
+
+  current_replicas=$(kubectl get deployment "$DEPLOYMENT_NAME" -n "$DEPLOYMENT_NAMESPACE" -o jsonpath='{.spec.replicas}')
+  desired_replicas=$((current_replicas + VALUE))
+
+  if ((desired_replicas < 0)); then
+    error "Cannot scale below 0 replicas."
+    exit 1
+  fi
+
+  STAGE "Scaling deployment '$DEPLOYMENT_NAME' to $desired_replicas..."
+  kubectl scale deployment "$DEPLOYMENT_NAME" --replicas="$desired_replicas" -n "$DEPLOYMENT_NAMESPACE"
+  STAGE "✅ Scaling complete."
+}
+
+start_single_container() {
+  local container_name="$1"
+  STAGE "Starting container '$container_name'..."
+  docker-compose -f "$ROOT_DIR/docker-compose.yml" up -d "$container_name"
+}
+
+stop_single_container() {
+  local container_name="$1"
+  STAGE "Stopping container '$container_name'..."
+  docker-compose -f "$ROOT_DIR/docker-compose.yml" stop "$container_name"
+}
+
+show_all_deployments() {
+  STAGE "Showing all deployments with replica counts and status..."
+
+  kubectl get deployments -n "$DEPLOYMENT_NAMESPACE" -o wide
+
+  echo -e "\nPods:"
+  kubectl get pods -n "$DEPLOYMENT_NAMESPACE" -o wide
+}
+
+show_deployment_details() {
+  local deployment_name="$1"
+
+  STAGE "Showing detailed info for deployment '$deployment_name'..."
+
+  kubectl describe deployment "$deployment_name" -n "$DEPLOYMENT_NAMESPACE"
+
+  echo -e "\nPods for '$deployment_name':"
+  kubectl get pods -l app="$deployment_name" -n "$DEPLOYMENT_NAMESPACE" -o wide || true
+}
+
+exec_command_in_container() {
+  local container_name="$1"
+  shift
+
+  if [ -z "$container_name" ] || [ $# -lt 1 ]; then
+    error "Invalid syntax. Usage: ./app <container_name> db:setup [--force] [--file=...]"
+    exit 1
+  fi
+
+  local main_command="$1"
+  shift
+
+  if [ "$main_command" != "db:setup" ]; then
+    error "Unsupported command: $main_command"
+    exit 1
+  fi
+
+  local force_flag=""
+  local file_flag=""
+  local extra_args=()
+
+  # Parse remaining flags
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --force)
+        force_flag="--force"
+        ;;
+      --yes)
+        force_flag="--yes"
+        ;;
+      --file=*)
+        file_flag="$1"
+        ;;
+      *)
+        extra_args+=("$1")
+        ;;
+    esac
+    shift
+  done
+
+  local npm_script=""
+  if [ -n "$file_flag" ] && [ -n "$force_flag" ]; then
+    npm_script="db:setup:from:force"
+  elif [ -n "$file_flag" ]; then
+    npm_script="db:setup:from"
+  elif [ -n "$force_flag" ]; then
+    npm_script="db:setup:force"
+  else
+    npm_script="db:setup"
+  fi
+
+  local final_cmd="npm run $npm_script"
+  if [ -n "$file_flag" ]; then
+    final_cmd="$final_cmd -- $file_flag"
+  fi
+
+  # Append any extra args
+  if [ "${#extra_args[@]}" -gt 0 ]; then
+    final_cmd="$final_cmd ${extra_args[*]}"
+  fi
+
+  STAGE "Executing in container '$container_name': $final_cmd"
+  docker-compose -f "$ROOT_DIR/docker-compose.yml" exec "$container_name" bash -c "$final_cmd"
+}
+
+# file generating sections
+extract_inside_parentheses() {
+  local line="$1"
+  local start_pos=$(expr index "$line" '(')
+  (( start_pos == 0 )) && echo "" && return
+  local rest="${line:start_pos}"
+  local count=0 len=${#rest}
+  for ((i=0; i<len; i++)); do
+    local c="${rest:i:1}"
+    [[ $c == "(" ]] && ((count++))
+    [[ $c == ")" ]] && ((count--))
+    (( count == 0 )) && echo "${rest:1:i-1}" && return
+  done
+  echo ""
+}
+
+extract_condition_keys() {
+  local create_block="$1"
+  local keys=()
+
+  IFS=$'\n' read -rd '' -a lines <<<"$create_block"
+  local inside_parens=0 lines_in_parens=()
+
+  for line in "${lines[@]}"; do
+    local open=$(grep -o "(" <<<"$line" | wc -l)
+    local close=$(grep -o ")" <<<"$line" | wc -l)
+    ((inside_parens += open - close))
+    if (( inside_parens > 0 )); then
+      lines_in_parens+=("$line")
+    elif (( inside_parens == 0 )) && [[ ${#lines_in_parens[@]} -gt 0 ]]; then
+      break
+    fi
+  done
+
+  for line in "${lines_in_parens[@]}"; do
+    line=$(echo "$line" | xargs)
+    if [[ "$line" =~ ^(PRIMARY|UNIQUE|KEY|CONSTRAINT|FOREIGN|CHECK) ]]; then continue; fi
+    if [[ "$line" =~ ^\`?([a-zA-Z0-9_]+)\`?[[:space:]] ]]; then
+      local col="${BASH_REMATCH[1]}"
+      [[ "$line" =~ NOT[[:space:]]+NULL || "$line" =~ PRIMARY[[:space:]]+KEY ]] && keys+=("$col")
+    fi
+  done
+
+  for line in "${lines_in_parens[@]}"; do
+    line=$(echo "$line" | xargs)
+    if [[ "$line" =~ ^PRIMARY[[:space:]]+KEY ]]; then
+      local cols=$(extract_inside_parentheses "$line")
+      IFS=',' read -ra arr <<<"$cols"
+      for c in "${arr[@]}"; do keys+=("$(echo "$c" | tr -d '`' | xargs)"); done
+    fi
+    if [[ "$line" =~ ^UNIQUE ]]; then
+      local cols=$(extract_inside_parentheses "$line")
+      IFS=',' read -ra arr <<<"$cols"
+      for c in "${arr[@]}"; do keys+=("$(echo "$c" | tr -d '`' | xargs)"); done
+    fi
+  done
+
+  printf "%s\n" "${keys[@]}" | sort -u
+}
+
+to_class_name() {
+  echo "$1" | sed -r 's/(^|_)([a-z])/\U\2/g'
+}
+
+append_queue_definition() {
+  local class="$1"
+  local table="$2"
+
+  cat >> "$QUEUE_DATA_FILE.tmp" <<EOF
+  $class: {
+    main: '$class.${table}.main',
+    retry: '$class.${table}.retry',
+    dlq: '$class.${table}.dlq'
+  },
+EOF
+}
+
+finalize_queue_data() {
+  echo "module.exports = {" > "$QUEUE_DATA_FILE"
+  cat "$QUEUE_DATA_FILE.tmp" | sed '$ s/,$//' >> "$QUEUE_DATA_FILE"  # remove trailing comma on last line
+  echo "};" >> "$QUEUE_DATA_FILE"
+  rm -f "$QUEUE_DATA_FILE.tmp"
+  log "✅ queueData.js generated: $QUEUE_DATA_FILE"
+}
+
+generate_model() {
+  local class="$1" table="$2"; shift 2
+  local keys=("$@")
+
+  append_queue_definition "$class" "$table"
+
+  local condition_array=""
+  local params_array=""
+  local key_js=""
+  local key_array=""
+
+  # Format condition keys into JavaScript array and SQL condition strings
+  for key in "${keys[@]}"; do
+    key_js+="'$key', "
+    condition_array+="${key} = ? OR "
+    params_array+="data['$key'], "
+  done
+
+  # Trim trailing " OR " and ", "
+  condition_array="${condition_array% OR }"
+  params_array="${params_array%, }"
+  key_js="${key_js%, }"
+
+  local path="$MODEL_FOLDER/${class}.js"
+
+  generate_k8s_consumers $class
+
+  cat >"$path" <<EOF
+const BaseModel = require("./../../core/base/BaseModel");
+const MessageDispatcher = require(require('path').resolve(__dirname, "./../../core/app/MessageDispatcher"));
+const Logger = require("../../core/app/Logger");
+
+class $class extends BaseModel {
+  constructor() {
+    super();
+    /** @type {string} Name of the table to perform operations on */
+    this.tableName = '$table';
+    this.table(this.tableName);
+  }
+
+  async processMessage(message) {
+    switch (message.action?.trim()) {
+      case "insertData":
+        try {
+          if (!message.payload || typeof message.payload !== 'object') {
+            throw new Error('Invalid data provided for insert');
+          }
+          const result = await this.insert(this.tableName, message.payload);
+          return result;
+        } catch (error) {
+          Logger.error('Error inserting data:', error.message);
+          return {errorStatus: false, message: \`Error inserting data: \${error.message}\`, data: []};
+        }
+      case "insertTransaction":
+        try {
+          if (!message.payload || typeof message.payload !== 'object') {
+            throw new Error('Invalid data provided for transaction insert');
+          }
+          const result = await this.insertTransactionData(message.payload);
+          return result;
+        } catch (error) {
+          Logger.error('Error inserting data using transaction:', error.message);
+          return {errorStatus: false, message: \`Error inserting data using transaction: \${error.message}\`, data: []};
+        }
+      case "updateTransaction":
+        try {
+          if (!message.payload || typeof message.payload !== 'object') {
+            throw new Error('Invalid data provided for transaction update');
+          }
+          const result = await this.updateTransactionData(message.payload);
+          return result;
+        } catch (error) {
+          Logger.error('Error updating data using transaction:', error.message);
+          return {errorStatus: false, message: \`Error updating data using transaction:  \${error.message}\`, data: []};
+        }
+      case "updateData":
+        try {
+          const {model, action, payload} = message; 
+          if (!payload.payload || typeof payload.payload !== 'object') {
+            throw new Error('Invalid data provided for update');
+          }
+          if (!payload.condition) {
+            throw new Error('Update condition is required');
+          }
+          const result = await this.update(this.tableName, payload.payload, payload.condition, payload.params);
+          return result;
+        } catch (error) {
+          Logger.error('Error updating data:', error.message);
+          return {errorStatus: false, message: \`Error updating data:  \${error.message}\`, data: []};
+        }
+      case "deleteData":
+        try {
+          const {model, action, payload} = message; 
+          if (!payload.condition) {
+            throw new Error('Delete condition is required');
+          }
+          const result = await this.delete(this.tableName, payload.condition, payload.params);
+          return result;
+        } catch (error) {
+          Logger.error('Error deleting data:', error.message);
+          return {errorStatus: false, message: \`Error deleting data:  \${error.message}\`, data: []};
+        }
+      default:
+        Logger.error(\`[$class] Unknown action: \${message.action}\`);
+        return {errorStatus: false, message: \`[$class] Unknown action:  \${message.action}\`, data: []};
+    }
+  }
+
+  async insertData(payload = {}) {
+    return await MessageDispatcher.dispatch("$class", 'insertData', payload, 9);
+  }
+
+  async insertTransaction(payload = []) {
+    return await MessageDispatcher.dispatch("$class", "insertTransaction", payload, 9);
+  }
+
+  async updateTransaction(payload = []){
+    return await MessageDispatcher.dispatch("$class", "updateTransaction", payload, 8);
+  }
+  
+  async updateData(payload = {}) {
+    return await MessageDispatcher.dispatch("$class", 'updateData', payload, 9);
+  }
+
+  async deleteData(payload = {}) {
+    return await MessageDispatcher.dispatch("$class", 'deleteData', payload, 9);
+  }
+
+  async fetchData({ data = {}, isAll = false, customCondition = "", customParams = [], isCache = true} = {}) {
+    try {
+
+      if (Object.keys(data).length === 0 && isAll === false && customCondition === "" && customParams.length < 1) {
+        return this.select()
+          .table(this.tableName)
+          .get(\`get_\${this.tableName}\`, isCache)
+      }
+
+      if (typeof data !== 'object' || data === null) {
+        throw new Error('Invalid data provided. Expected a non-null object.');
+      }
+
+      const validFields = [$key_js];
+      const conditionClauses = [];
+      const queryParams = [];
+
+      for (const field of validFields) {
+        const value = data[field];
+        if (value !== undefined && value !== null) {
+          conditionClauses.push(\`\${field} = ?\`);
+          queryParams.push(value);
+        }
+      }
+
+      let condition, params;
+
+      if (customCondition && customParams.length > 0) {
+        condition = customCondition;
+        params = customParams;
+      } else if (conditionClauses.length > 0) {
+        condition = conditionClauses.join(" OR ");
+        params = queryParams;
+      } else {
+        return []; // No condition or filters, return empty
+      }
+      // fetch user data all
+      if (isAll) return this.select().table(this.tableName).where(condition, params).get(\`get_data_\${this.tableName}\`, isCache);
+      // return user first data as object by destructuring
+      const [result] = await this.select().table(this.tableName).where(condition, params).get(\`get_datum_\${this.tableName}\`, isCache);
+      return result;
+    } catch (error) {
+      Logger.error('Error in fetchData:', error.message);
+      return {errorStatus: false, message: \`Error in fetchData: \${error.message}\`, data: []};
+    }
+  }
+
+}
+
+module.exports = $class;
+EOF
+
+  log "✅ Model: $class"
+}
+
+
+generate_test() {
+  local class="$1" test_file="$TEST_FOLDER/${class}.test.js"
+  cat >"$test_file" <<EOF
+jest.mock('./../core/app/Logger', () => ({
+  info: jest.fn(), error: jest.fn(), warn: jest.fn(), debug: jest.fn()
+}));
+
+const ${class} = require('../src/models/${class}');
+const MessageDispatcher = require('./../core/app/MessageDispatcher');
+
+describe('${class}', () => {
+  let instance;
+
+  beforeAll(() => {
+    instance = new ${class}();
+  });
+
+  it('should instantiate correctly', () => {
+    expect(instance).toBeDefined();
+  });
+
+  it('insertData should dispatch message', async () => {
+    const spy = jest.spyOn(MessageDispatcher, 'dispatch').mockResolvedValue(true);
+    await instance.insertData({ foo: 'bar' });
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
+  });
+});
+EOF
+  log "✅ Test: ${class}.test.js"
+}
+
+generate_index_js() {
+  local idx="$MODEL_FOLDER/index.js"
+  echo "// Auto-generated index.js" > "$idx"
+  for m in "$MODEL_FOLDER"/*Model.js; do
+    local name=$(basename "$m" .js)
+    echo "const $name = require('./$name');" >> "$idx"
+  done
+  echo -e "\nmodule.exports = {\n$(ls $MODEL_FOLDER/*Model.js | sed -E 's|.*/(.*)\.js|  \1,|')\n};" >> "$idx"
+  log "✅ index.js"
+}
+
+process_sql() {
+  local action="$1"
+  local models=()
+
+  for file in "$SQL_FOLDER"/*.sql; do
+    log "Reading $file"
+    local create_blocks=() inside_block=0 current_block=""
+
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      line="${line%%--*}" line="$(echo "$line" | sed 's/\/\*.*\*\///g')" line=$(echo "$line" | xargs)
+      [[ "$line" =~ ^(ALTER|INSERT|UPDATE|DELETE|DROP|SET|USE|LOCK|UNLOCK|COMMIT|ROLLBACK) ]] && continue
+
+      if [[ "$line" =~ ^CREATE[[:space:]]+TABLE ]]; then
+        inside_block=1
+        current_block="$line"
+      elif (( inside_block )); then
+        current_block+=$'\n'"$line"
+        [[ "$line" =~ \)\; ]] && create_blocks+=("$current_block") && current_block="" && inside_block=0
+      fi
+    done < "$file"
+
+    for block in "${create_blocks[@]}"; do
+      if [[ "$block" =~ CREATE[[:space:]]+TABLE[[:space:]]+\`?([a-zA-Z0-9_]+)\`? ]]; then
+        local table="${BASH_REMATCH[1]}"
+        local class="$(to_class_name "$table")Model"
+        local keys=($(extract_condition_keys "$block"))
+        [[ ${#keys[@]} -eq 0 ]] && keys=("id")
+        [[ "$action" != "test" ]] && generate_model "$class" "$table" "${keys[@]}"
+        models+=("$class")
+      fi
+    done
+  done
+  finalize_queue_data
+  [[ "$action" != "model" ]] && for class in "${models[@]}"; do generate_test "$class"; done
+  [[ "$action" != "test" ]] && generate_index_js
+}
+
+mosquito_config(){
+# Write the configuration to file
+cat > "$CONFIG_FILE" <<'EOF'
+# ===============================
+# MQTT Listeners
+# ===============================
+listener 1883
+listener 8883
+listener 8083
+listener 8084
+
+# ===============================
+# Allow anonymous connections
+# ===============================
+allow_anonymous true
+
+# ===============================
+# Authentication - Username/Password
+# ===============================
+# password_file /mosquitto/config/passwords.txt
+
+# ===============================
+# Persistence
+# ===============================
+persistence true
+persistence_location /mosquitto/data/
+
+# ===============================
+# Logging
+# ===============================
+log_dest file /mosquitto/log/mosquitto.log
+log_dest stdout
+log_type all
+
+# ===============================
+# ACL file
+# ===============================
+# acl_file /mosquitto/config/acl_file.txt
+EOF
+
+echo "✅ Mosquitto config generated at $CONFIG_FILE"
+
+}
+
+generate_k8s_consumers() {
+  class_name="$1"
+  if [ -z "$class_name" ]; then
+    echo "Usage: generate_k8s_consumers <ClassName>"
+    return 1
+  fi
+
+  # Convert to lowercase
+  lower_name=$(echo "$class_name" | tr '[:upper:]' '[:lower:]')
+
+  # Set deployment names
+  dlq_name="hitekapp-${lower_name}-dlq-consumer"
+  main_name="hitekapp-${lower_name}-main-consumer"
+
+  # Create directories if they don't exist
+  mkdir -p "$dlq_dir" "$main_dir"
+
+  # DLQ Consumer YAML
+  cat > "${dlq_dir}/${dlq_name}.yaml" <<EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${dlq_name}
+  labels:
+    app: ${dlq_name}
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: ${dlq_name}
+  template:
+    metadata:
+      labels:
+        app: ${dlq_name}
+    spec:
+      containers:
+      - name: ${dlq_name}
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:
+EOF
+
+  # Main Consumer YAML
+  cat > "${main_dir}/${main_name}.yaml" <<EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${main_name}
+  labels:
+    app: ${main_name}
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: ${main_name}
+  template:
+    metadata:
+      labels:
+        app: ${main_name}
+    spec:
+      containers:
+      - name: ${main_name}
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:
+EOF
+
+  log "✅ Deployment: ${dlq_name}.yaml dlq"
+  log "✅ Deployment: ${main_name}.yaml main"
+}
+
+
+# === Entry Point ===
+
+case "$ACTION" in
+  up | start)
+    if [ -n "$VALUE" ]; then
+      start_single_container "$VALUE"
+    else
+      start_services
+    fi
+    ;;
+  down | stop)
+    if [ -n "$VALUE" ]; then
+      stop_single_container "$VALUE"
+    else
+      stop_services
+    fi
+    ;;
+  scale | scaledown)
+    scale_deployment
+    ;;
+  details)
+    if [ -n "$VALUE" ]; then
+      show_deployment_details "$VALUE"
+    else
+      show_all_deployments
+    fi
+    ;;
+  create)
+    case "$VALUE" in
+      -a | --a) process_sql "all" ;;
+      -model | --model) process_sql "model" ;;
+      -test | --test) process_sql "test" ;;
+      *)
+        echo "Invalid flag for 'create'. Use -a, -model or -test"
+        exit 1
+        ;;
+    esac
+    ;;
+  *)
+    # Handle format: <container> <command> [args...]
+    if [[ -n "$ACTION" && -n "$VALUE" ]]; then
+      exec_command_in_container "$ACTION" "$VALUE" "${@:3}"
+    else
+      echo -e "\nUsage:"
+      echo "  $0 up|start [container_name]       # Install, build, deploy or start container"
+      echo "  $0 down|stop [container_name]      # Stop all or single container"
+      echo "  $0 scale <number>                  # Scale replicas up/down (e.g., -1 or 2)"
+      echo "  $0 details [deployment_name]       # Show deployments or detailed single deployment"
+      echo "  $0 <container> db:setup [--force] [--file=path.sql]  # Run db setup inside container"
+      echo "  $0 create -a|-model|-test"
+      exit 1
+    fi
+    ;;
+esac
+
+# THIS IS FOR DATABASE SETUP
+# sh app <container name> db:setup
+# sh app <container name> db:setup --force
+# sh app <container name> db:setup --file=cli/init.sql
+# sh app <container name> db:setup --force --file=cli/init.sql
+

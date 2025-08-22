@@ -1,0 +1,100 @@
+# App configuration
+APP_NAME=hitek-node-api
+#production or development
+NODE_ENV=development
+SERVER_PORT=3005
+JWT_SECRET=4e5feb26fkdjsdhksjkdjksd
+LOG_ERRORS=true
+LOG_REQUESTS=true
+ERROR_DISPLAY=true
+# Expiration time in minutes
+OTP_EXPIRATION_TIME=20
+# Expiration time in days
+REFRESH_TOKEN_EXPIRATION_TIME=7
+# Expiration time in days
+LOGIN_SECTION_TOKEN_EXPIRATION_TIME=30
+
+USE_SOCKET=true
+
+# MQTT SETUP
+MQTT_BROKER_URL=209.50.82.224:1883
+# json or xml
+RESPONSE_DATA_FORMAT=json
+# local host ip
+LOCALHOST=127.0.0.1
+# Database configuration
+# postgres, mongodb, mysql, cassandra
+DB_TYPE=mysql
+# mysql_container
+DB_HOST=mysql_container
+#postgres 5432, MongoDB 27017, mysql 3306, cassandra 9042
+DB_PORT=3306
+DB_USER=jdfkk
+DB_PASSWORD=98893
+DB_USER_PASSWORD=98893
+DB_NAME=oaadsystem 
+DB_CONNECTION_LIMIT=10
+#this is for cassandra
+DB_KEYSPACE= 
+DB_DATACENTER=ABJ_NIGERIA_DATACENTER
+# PHPMYADMIN_PORT
+PHPMYADMIN_PORT=8081
+# prometheus
+PROMETHEUS_PORT=9090
+# Grafana
+GRAFANA_PORT=3001
+# portainer
+PORTAINER_PORT=9000
+# Redis configuration
+#redis_container
+REDIS_HOST=redis_container
+REDIS_PORT=6379
+REDIS_TTL=300
+
+
+# upstash redis
+UPSTASH_REDIS_URL=https://maximum-camel7822.upstash.io
+UPSTASH_TOKEN=ASDDAAIjcDFjNzBlOTg0MWFhN2I0N2YwY
+
+
+# one of this is to be true at a time
+# based on your choice of cache database
+USE_FILEBASE_REDIS=false
+USE_LRU_REDIS=false
+USE_REDIS=true
+USE_UPSTASH_REDIS=false
+
+# rabbitmq
+RABBITMQ_PORT=5672
+RABBITMQ_HOST=rabbitmq_container
+RABBITMQ_USER=kene
+RABBITMQ_PASSWORD=9782
+RABBITMQ_MANAGEMENT_PORT=15672
+MOSQUITTO_PORT=1883
+MOSQUITTO_WS_PORT=9001
+USE_RABBITMQ=true
+
+# slack
+SLACK_HOOK=
+
+# email
+
+SMTP_HOST=example.com
+EMAIL_USER=noreply@example.com
+EMAIL_PASSWORD=23673
+IS_SECURE=true
+#587
+SMTP_PORT=465
+SMTP_FROM=noreply@example.com
+
+# DOCKER CONTAINERS
+GRAFANA_CONTAINER_NAME=grafana_container
+MYSQL_CONTAINER_NAME=mysql_container
+PHPMYADMIN_CONTAINER_NAME=phpmyadmin_container
+PROMETHEUS_CONTAINER_NAME=prometheus_container
+REDIS_CONTAINER_NAME=redis_container
+PORTAINER_CONTAINER_NAME=portainer_container
+API_CONTAINER_NAME=api_container
+RABBITMQ_CONTAINER_NAME=rabbitmq_container
+MOSQUITTO_CONTAINER_NAME=mqtt_mosquito_container
+

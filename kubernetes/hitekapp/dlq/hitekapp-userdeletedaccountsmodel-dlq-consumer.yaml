@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-userdeletedaccountsmodel-dlq-consumer
+  labels:
+    app: hitekapp-userdeletedaccountsmodel-dlq-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-userdeletedaccountsmodel-dlq-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-userdeletedaccountsmodel-dlq-consumer
+    spec:
+      containers:
+      - name: hitekapp-userdeletedaccountsmodel-dlq-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/DLQConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

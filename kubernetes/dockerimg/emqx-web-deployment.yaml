@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emqx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emqx
+  template:
+    metadata:
+      labels:
+        app: emqx
+    spec:
+      containers:
+        - name: emqx
+          image: emqx/emqx:5.7.0
+          ports:
+            - containerPort: 1883
+              name: mqtt
+            - containerPort: 8083
+              name: websocket
+            - containerPort: 18083
+              name: dashboard
+          env:
+            - name: EMQX_CONTAINER_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: EMQX_CONTAINER_NAME
+            - name: EMQX_DASHBOARD__DEFAULT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: EMQX_USERNAME
+            - name: EMQX_DASHBOARD__DEFAULT_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: EMQX_PASSWORD
+            - name: EMQX_LISTENER__TCP__EXTERNAL
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: MOSQUITTO_PORT
+            - name: EMQX_LISTENER__WS__EXTERNAL
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: MOSQUITTO_WS_PORT
+          volumeMounts:
+            - name: emqx-config-volume
+              mountPath: /opt/emqx/etc/emqx.conf
+              subPath: emqx.conf
+      resources:
+
+      volumes:
+        - name: emqx-config-volume
+          configMap:
+            name: env-config
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emqx
+spec:
+  selector:
+    app: emqx
+  ports:
+    - port: 1883
+      targetPort: 1883
+      name: mqtt
+    - port: 8083
+      targetPort: 8083
+      name: websocket
+    - port: 18083
+      targetPort: 18083
+      name: dashboard
+  type: ClusterIP

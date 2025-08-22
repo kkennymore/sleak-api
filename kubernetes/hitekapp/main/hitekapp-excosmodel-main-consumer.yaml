@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-excosmodel-main-consumer
+  labels:
+    app: hitekapp-excosmodel-main-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-excosmodel-main-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-excosmodel-main-consumer
+    spec:
+      containers:
+      - name: hitekapp-excosmodel-main-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:

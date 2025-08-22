@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitekapp-forumvideosmodel-main-consumer
+  labels:
+    app: hitekapp-forumvideosmodel-main-consumer
+spec:
+  replicas: 1 # usually 1 is enough
+  selector:
+    matchLabels:
+      app: hitekapp-forumvideosmodel-main-consumer
+  template:
+    metadata:
+      labels:
+        app: hitekapp-forumvideosmodel-main-consumer
+    spec:
+      containers:
+      - name: hitekapp-forumvideosmodel-main-consumer
+        image: myregistry/myapp:latest
+        command: ["node", "jobs/RabbitConsumerJob.js"]
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:
